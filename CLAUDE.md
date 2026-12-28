@@ -31,8 +31,13 @@ local `vite dev` — the most common silent failure.
 4. **One component per file, default-exported**, named for what it renders.
 5. **CSS lives in `.css` files imported from TypeScript** — not in giant
    `<style>` blocks or inline `style={{}}` for the bulk of styling.
-6. **Fonts via CSS `@import`** as the first line of the CSS file, not `<link>`
-   tags in `index.html`.
+6. **The brand fonts are already there.** The page that the app runs in has
+   Gabarito, Public Sans, Space Mono, Geist and Geist Mono. Name one in
+   `font-family` and load nothing. Under `npm run dev` the system font shows
+   instead. Any other font comes with the app: read the bytes of its file and
+   make a `blob:` address for an `@font-face` rule, as Grove does
+   (`src/lib/themeAssets.ts` there). Don't load a font from the web, with an
+   `@import` or a `<link>`: the network limit refuses it.
 7. **Import local assets** (`import logo from './assets/logo.png'`); don't
    reference server paths that won't exist in the sandbox.
 8. **No Node / build-time-only APIs** in the rendered tree — it runs in a browser
